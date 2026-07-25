@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Style Reference - 10 Design Languages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+      :root { --nav-h: 56px; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: 'Inter', sans-serif; background: #0b0b0d; color: #111; }
+      a { color: inherit; }
+      .toc { position: sticky; top: 0; z-index: 100; height: var(--nav-h); background: #0b0b0d; border-bottom: 1px solid #232326; display: flex; align-items: center; gap: 4px; padding: 0 16px; overflow-x: auto; white-space: nowrap; }
+      .toc a { color: #9a9aa2; text-decoration: none; font-size: 12.5px; font-weight: 500; padding: 8px 12px; border-radius: 6px; }
+      .toc a:hover { color: #fff; background: #1c1c20; }
+      .toc-brand { color: #fff; font-weight: 700; font-size: 13px; padding-right: 16px; margin-right: 8px; border-right: 1px solid #232326; }
+      section.style-block { scroll-margin-top: var(--nav-h); padding: 96px 24px 88px; }
+      .block-inner { max-width: 880px; margin: 0 auto; }
+      .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; margin-bottom: 10px; display: block; }
+      .block-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 700; margin: 0 0 10px; line-height: 1.1; }
+      .block-desc { max-width: 560px; line-height: 1.55; opacity: 0.75; margin: 0 0 44px; font-size: 15px; }
+      .row { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+      #neo { background: #e4e9f0; color: #3d4a5c; }
+      #neo .card { background: #e4e9f0; border-radius: 24px; padding: 32px; width: 240px; box-shadow: 9px 9px 18px #c3c9d1, -9px -9px 18px #ffffff; }
+      #neo .card h3 { margin: 0 0 8px; }
+      #neo .card p { margin: 0 0 20px; font-size: 13.5px; opacity: 0.75; }
+      #neo .btn { border: none; background: #e4e9f0; color: #3d4a5c; font-weight: 600; font-size: 13.5px; padding: 12px 22px; border-radius: 14px; box-shadow: 6px 6px 12px #c3c9d1, -6px -6px 12px #ffffff; cursor: pointer; }
+      #neo .toggle { width: 90px; height: 44px; border-radius: 22px; background: #e4e9f0; box-shadow: inset 5px 5px 10px #c3c9d1, inset -5px -5px 10px #ffffff; display: flex; align-items: center; padding: 5px; }
+      #neo .toggle .knob { width: 34px; height: 34px; border-radius: 50%; background: #e4e9f0; box-shadow: 4px 4px 8px #c3c9d1, -4px -4px 8px #ffffff; }
+      #glass { position: relative; overflow: hidden; background: #05050a; color: #fff; }
+      #glass::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(circle at 20% 25%, #7c5cff 0%, transparent 45%), radial-gradient(circle at 80% 20%, #ff5c9d 0%, transparent 40%), radial-gradient(circle at 50% 80%, #22d3ee 0%, transparent 45%); filter: blur(60px); opacity: 0.55; }
+      #glass .block-inner { position: relative; z-index: 1; }
+      #glass .card { width: 260px; padding: 28px; border-radius: 22px; background: rgba(255,255,255,0.08); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+      #glass .card h3 { margin: 0 0 8px; }
+      #glass .card p { margin: 0 0 20px; font-size: 13.5px; opacity: 0.8; }
+      #glass .btn { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: #fff; font-weight: 600; font-size: 13.5px; padding: 12px 22px; border-radius: 999px; cursor: pointer; }
+      #glass .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(255,255,255,0.1); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.2); font-size: 13px; }
+      #brutal { background: #fdfdf5; color: #0a0a0a; }
+      #brutal .block-title { text-transform: uppercase; }
+      #brutal .card { width: 240px; padding: 24px; background: #fff200; border: 3px solid #0a0a0a; box-shadow: 8px 8px 0 #0a0a0a; }
+      #brutal .card h3 { margin: 0 0 8px; text-transform: uppercase; }
+      #brutal .card p { margin: 0 0 20px; font-size: 13.5px; }
+      #brutal .btn { border: 3px solid #0a0a0a; background: #fff; color: #0a0a0a; font-weight: 700; font-size: 13.5px; text-transform: uppercase; padding: 12px 22px; box-shadow: 5px 5px 0 #0a0a0a; cursor: pointer; }
+      #brutal .tag { display: inline-block; background: #ff3b30; color: #fff; border: 3px solid #0a0a0a; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+      #minimal { background: #ffffff; color: #1a1a1a; }
+      #minimal .block-title { font-weight: 400; }
+      #minimal .card { width: 260px; padding: 0; border-top: 1px solid #d8d8d8; padding-top: 20px; }
+      #minimal .card h3 { margin: 0 0 8px; font-weight: 500; font-size: 16px; }
+      #minimal .card p { margin: 0; font-size: 13.5px; opacity: 0.6; line-height: 1.6; }
+      #minimal .btn { border: none; border-bottom: 1px solid #1a1a1a; background: transparent; color: #1a1a1a; font-size: 13.5px; font-weight: 500; padding: 4px 0; cursor: pointer; }
+      #material { background: #fafafa; color: #1c1b1f; }
+      #material .card { width: 250px; padding: 24px; background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.08); }
+      #material .card h3 { margin: 0 0 8px; }
+      #material .card p { margin: 0 0 22px; font-size: 13.5px; opacity: 0.7; }
+      #material .btn { border: none; background: #6750a4; color: #fff; font-weight: 600; font-size: 13.5px; padding: 12px 24px; border-radius: 100px; box-shadow: 0 2px 6px rgba(103,80,164,0.4); cursor: pointer; }
+      #material .btn-outline { border: 1px solid #79747e; background: transparent; color: #6750a4; font-weight: 600; font-size: 13.5px; padding: 12px 24px; border-radius: 100px; cursor: pointer; }
+      #material .chip { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 8px; background: #e8def8; color: #4a4459; font-size: 12.5px; font-weight: 500; }
+      #skeuo { background: linear-gradient(180deg, #2b2b2e 0%, #17171a 100%); color: #eee; }
+      #skeuo .card { width: 250px; padding: 26px; border-radius: 16px; background: linear-gradient(180deg, #4a4a4f 0%, #2c2c30 100%); border: 1px solid #55555c; box-shadow: 0 10px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15); }
+      #skeuo .card h3 { margin: 0 0 8px; color: #fff; }
+      #skeuo .card p { margin: 0 0 20px; font-size: 13.5px; opacity: 0.65; }
+      #skeuo .btn { border: 1px solid #6b6b72; border-radius: 10px; background: linear-gradient(180deg, #6d6d75 0%, #3d3d43 100%); color: #fff; font-weight: 600; font-size: 13.5px; padding: 12px 22px; box-shadow: 0 3px 6px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3); cursor: pointer; }
+      #skeuo .switch { width: 88px; height: 40px; border-radius: 999px; background: linear-gradient(180deg, #1c1c1f, #2b2b2f); box-shadow: inset 0 2px 5px rgba(0,0,0,0.7); display: flex; align-items: center; padding: 4px; }
+      #skeuo .switch .knob { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(180deg, #f4f4f4, #c9c9c9); box-shadow: 0 2px 4px rgba(0,0,0,0.5); margin-left: auto; }
+      #flat { background: #2ecc71; color: #0f2b1c; }
+      #flat .card { width: 240px; padding: 26px; background: #ffffff; border-radius: 6px; }
+      #flat .card h3 { margin: 0 0 8px; }
+      #flat .card p { margin: 0 0 20px; font-size: 13.5px; opacity: 0.65; }
+      #flat .btn { border: none; background: #16a085; color: #fff; font-weight: 600; font-size: 13.5px; padding: 12px 22px; border-radius: 4px; cursor: pointer; }
+      #flat .btn.alt { background: #e67e22; }
+      #flat .tag { display: inline-block; background: #2c3e50; color: #fff; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+      #clay { background: #fbeee0; color: #6b4a3a; }
+      #clay .card { width: 250px; padding: 30px; border-radius: 32px; background: #ffd9c4; box-shadow: 8px 8px 20px rgba(180,120,90,0.35), -6px -6px 16px rgba(255,255,255,0.7); }
+      #clay .card h3 { margin: 0 0 8px; }
+      #clay .card p { margin: 0 0 20px; font-size: 13.5px; opacity: 0.75; }
+      #clay .btn { border: none; border-radius: 20px; background: #ff9d6c; color: #fff; font-weight: 700; font-size: 13.5px; padding: 13px 24px; box-shadow: 6px 6px 14px rgba(180,120,90,0.4), -4px -4px 10px rgba(255,255,255,0.6); cursor: pointer; }
+      #clay .blob { width: 64px; height: 64px; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: #9be8c4; box-shadow: 6px 6px 14px rgba(120,150,130,0.35); }
+      #bento { background: #f2f1ea; color: #1c1c1c; }
+      #bento .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 110px; gap: 14px; }
+      #bento .tile { background: #fff; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+      #bento .tile h4 { margin: 0; font-size: 15px; }
+      #bento .tile span { font-size: 12px; opacity: 0.55; }
+      #bento .t1 { grid-column: span 2; grid-row: span 2; background: #1c1c1c; color: #fff; }
+      #bento .t2 { grid-column: span 2; background: #ffd23f; }
+      #bento .t4 { background: #7c5cff; color: #fff; }
+      #bento .t5 { grid-column: span 2; }
+      footer { background: #0b0b0d; color: #7a7a82; text-align: center; padding: 48px 24px 64px; font-size: 12.5px; }
+      footer a { color: #b9b9c2; }
+    </style>
+  </head>
+  <body>
+    <nav class="toc">
+        <span class="toc-brand">10 UI STYLES</span>span>
+        <a href="#neo">Neomorphism</a>a>
+        <a href="#glass">Liquid Glass</a>a>
+        <a href="#brutal">Brutalism</a>a>
+        <a href="#minimal">Minimalism</a>a>
+        <a href="#material">Material</a>a>
+        <a href="#skeuo">Skeuomorphism</a>a>
+        <a href="#flat">Flat</a>a>
+        <a href="#clay">Claymorphism</a>a>
+        <a href="#bento">Bento Grid</a>a>
+    </nav>nav>
+    <section id="neo" class="style-block"><div class="block-inner"><span class="eyebrow">01 - Neomorphism / Soft UI</span>span><h2 class="block-title">Pressed into the surface</h2>h2><p class="block-desc">Elements share the background color and read as extruded or pressed in, using a paired light shadow and dark shadow instead of color contrast.</p>p><div class="row"><div class="card"><h3>Storage</h3><p>412 GB of 512 GB used across your workspace.</p><button class="btn">Manage</button>button></div>div><div class="toggle"><div class="knob"></div>div></div>div></div>div></div>div></section>section>
+  <section id="glass" class="style-block"><div class="block-inner"><span class="eyebrow">02 - Liquid Glass</span>span><h2 class="block-title">Refractive, frosted, alive</h2><p class="block-desc">Apple's iOS 26-era material: real blur and saturation over a moving background, with a thin bright edge to sell the glass.</p><div class="row"><div class="card"><h3>Now Playing</h3><p>Field Recordings, Vol. 3</p><button class="btn">Open</button>button></div>div><span class="pill">Live</span>span></div>div></div>div></section>section>
+  <section id="brutal" class="style-block"><div class="block-inner"><span class="eyebrow">03 - Brutalism</span>span><h2 class="block-title">Raw, loud, unapologetic</h2><p class="block-desc">Thick black borders, hard offset shadows with zero blur, and clashing flat color. Nothing is softened.</p><div class="row"><div class="card"><h3>Alert</h3><p>Your build failed on step 4.</p><button class="btn">View Log</button>button></div>div><span class="tag">Beta</span>span></div>div></div>div></section>section>
+  <section id="minimal" class="style-block"><div class="block-inner"><span class="eyebrow">04 - Minimalism</span>span><h2 class="block-title">Restraint as the design</h2><p class="block-desc">No shadows, no borders beyond a single hairline. Typography and whitespace do all the work.</p><div class="row"><div class="card"><h3>Notes</h3><p>Three drafts saved this week, none published yet.</p></div>div><button class="btn">Read more</button>button></div>div></div>div></section>section>
+  <section id="material" class="style-block"><div class="block-inner"><span class="eyebrow">05 - Material Design</span>span><h2 class="block-title">Elevation and intent</h2><p class="block-desc">Google's system: layered shadows signal elevation, filled and outlined buttons signal primary vs. secondary intent.</p><div class="row"><div class="card"><h3>New message</h3><p>From the design systems channel, 2 min ago.</p><button class="btn">Reply</button>button></div>div><button class="btn-outline">Dismiss</button>button><span class="chip">Design</span>span></div>div></div>div></section>section>
+  <section id="skeuo" class="style-block"><div class="block-inner"><span class="eyebrow">06 - Skeuomorphism</span>span><h2 class="block-title">Borrowed from the physical</h2><p class="block-desc">Brushed-metal gradients, glossy highlights, and inset shadows mimic real hardware, dials, switches, and panels.</p><div class="row"><div class="card"><h3>Volume</h3><p>Studio monitors, channel A.</p><button class="btn">Mute</button>button></div>div><div class="switch"><div class="knob"></div>div></div>div></div>div></div>div></section>section>
+  <section id="flat" class="style-block"><div class="block-inner"><span class="eyebrow">07 - Flat Design</span>span><h2 class="block-title">No shadow, no gradient, no fuss</h2><p class="block-desc">Solid color blocks, simple geometry, and a limited palette. The reaction against skeuomorphism.</p><div class="row"><div class="card"><h3>Task</h3><p>Ship the release notes by Friday.</p><button class="btn">Done</button>button><button class="btn alt">Snooze</button>button></div>div><span class="tag">Priority</span>span></div>div></div>div></section>section>
+  <section id="clay" class="style-block"><div class="block-inner"><span class="eyebrow">08 - Claymorphism</span>span><h2 class="block-title">Puffy, floating, tactile</h2><p class="block-desc">Inflated 3D shapes that float above the background rather than merging into it, softer and friendlier than neomorphism.</p><div class="row"><div class="card"><h3>Mood</h3><p>Feeling good today.</p><button class="btn">Log it</button>button></div>div><div class="blob"></div>div></div>div></div>div></section>section>
+  <section id="bento" class="style-block"><div class="block-inner"><span class="eyebrow">09 - Bento Grid</span>span><h2 class="block-title">Dense, asymmetric, contained</h2><p class="block-desc">Named after Japanese bento boxes: tiles of varying size tiled edge to edge in one disciplined grid.</p><div class="bento-grid"><div class="tile t1"><h4>Revenue</h4><span>$48,200 this month</span></div>div><div class="tile t2"><h4>Signups</h4><span>+312 this week</span></div>div><div class="tile t3"><h4>Uptime</h4><span>99.98%</span></div>div><div class="tile t4"><h4>Errors</h4><span>3 open</span></div>div><div class="tile t5"><h4>Deploys</h4><span>6 today</span></div>div></div>div></div>div></section>section>
+  <footer>Reference build for jeffalcomagic8/portfolio - each block is a standalone, self-contained component ready to lift into its own prototype folder.</footer>
+  </body>
+</html>html>
+</footer></span></span></p></p></h3>
+  </body>
+  </style></title>
+  </head>
